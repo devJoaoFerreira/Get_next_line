@@ -6,7 +6,7 @@
 /*   By: jnovo-fe <jnovo-fe@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/21 18:43:07 by jnovo-fe          #+#    #+#             */
-/*   Updated: 2026/01/07 19:42:28 by jnovo-fe         ###   ########.fr       */
+/*   Updated: 2026/01/07 20:33:31 by jnovo-fe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,18 +15,22 @@
 
 # include <stdio.h>
 # include <stdlib.h>
-# include <fcntl.h>
+# include <unistd.h>
 
 # ifndef BUFFER_SIZE
 #  define BUFFER_SIZE 42
 # endif
 
-char *get_next_line(int fd);
+# ifndef OPEN_MAX
+#  define OPEN_MAX 1024
+# endif
+
+char	*get_next_line(int fd);
 
 //utils
 
-size_t	ft_strlen_gnl(char *s);
-void	*ft_memcpy_gnl(void *dst, const void *src, size_t n);
+size_t	ft_strlen_gnl(const char *s);
+void	*ft_memcpy_gnl(void *dst, void *src, size_t n);
 char	*ft_strjoin_gnl(char *s1, char *s2);
 int		ft_check_gnl(char *buffer);
 
