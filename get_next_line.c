@@ -6,7 +6,7 @@
 /*   By: jnovo-fe <jnovo-fe@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/21 18:38:36 by jnovo-fe          #+#    #+#             */
-/*   Updated: 2026/01/07 20:38:10 by jnovo-fe         ###   ########.fr       */
+/*   Updated: 2026/01/08 13:31:40 by jnovo-fe         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,15 +35,4 @@ char	*get_next_line(int fd)
 			break ;
 	}
 	return (line);
-}
-#include <stdio.h>
-
-int main(void)
-{
-	int fd;
-	char	*line;
-	fd = open("message-1.txt", O_RDONLY);
-	line = get_next_line(fd);
-	printf("%s", line);
-	return (0);
 }
